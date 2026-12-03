@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080f1e">
+  <meta name="description" content="PhishGuard checks URLs for common phishing warning signs.">
+  <title>PhishGuard — URL Security Scanner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-mark">P</span><span>PHISH<span class="brand-accent">GUARD</span></span></a>
+    <div class="top-status"><span class="status-dot"></span> URL SECURITY SCANNER</div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow"><span class="eyebrow-line"></span> STAY ONE STEP AHEAD</div>
+      <h1>Don't take the bait.<br><span>Check the link.</span></h1>
+      <p class="hero-copy">Analyze a website URL for common phishing warning signs before you click, sign in, or share personal information.</p>
+
+      <div class="scanner-card">
+        <div class="scanner-heading">
+          <div class="scanner-icon">⌕</div>
+          <div><h2>URL Scanner</h2><p>Paste a link below to run a security check</p></div>
+          <span class="live-pill"><i></i> READY</span>
+        </div>
+        <form id="scan-form">
+          <label for="url-input">WEBSITE URL</label>
+          <div class="input-wrap">
+            <span class="input-symbol">↗</span>
+            <input id="url-input" name="url" type="text" placeholder="https://example.com" autocomplete="url" required>
+            <button id="scan-button" type="submit"><span>Scan URL</span><b>→</b></button>
+          </div>
+          <div class="input-hint"><span>ⓘ</span> Enter the full link, including the domain name.</div>
+        </form>
+        <div class="loading" id="loading"><span class="spinner"></span> Analyzing URL indicators…</div>
+        <div class="error" id="error" role="alert"></div>
+        <section class="result" id="result" aria-live="polite">
+          <div class="result-top">
+            <div><div class="result-label">SCAN RESULT</div><h3 id="verdict">—</h3><p id="scanned-url"></p></div>
+            <div class="score-ring" id="score-ring"><strong id="score">0</strong><small>RISK SCORE</small></div>
+          </div>
+          <div class="risk-track"><div id="risk-fill"></div></div>
+          <div class="risk-meta"><span>LOW RISK</span><strong id="risk-level">— RISK</strong><span>HIGH RISK</span></div>
+          <div class="reason-title">WHAT WE FOUND</div>
+          <ul id="reasons"></ul>
+          <div class="advice" id="advice"></div>
+          <div class="checked" id="checked"></div>
+        </section>
+      </div>
+      <div class="trust-note"><span>✦</span> Quick URL analysis · No account required · Mobile friendly</div>
+    </section>
+
+    <section class="features">
+      <div class="section-heading"><span>HOW IT WORKS</span><h2>A smarter pause before the click.</h2></div>
+      <div class="feature-grid">
+        <article class="feature"><div class="feature-icon blue">⌕</div><h3>Analyze the URL</h3><p>Checks the URL structure, domain format, encryption and other visible indicators.</p></article>
+        <article class="feature"><div class="feature-icon purple">⌁</div><h3>Identify warning signs</h3><p>Looks for patterns often associated with deceptive links and suspicious destinations.</p></article>
+        <article class="feature"><div class="feature-icon green">✓</div><h3>Understand the result</h3><p>Shows a risk estimate, the indicators found and practical safety guidance.</p></article>
+      </div>
+    </section>
+
+    <section class="disclaimer"><span>!</span><p><strong>Important:</strong> This educational prototype uses transparent URL-pattern checks. It is not a trained machine-learning model, does not visit the website, and cannot guarantee that a URL is safe or malicious. A low-risk result is not proof of legitimacy.</p></section>
+  </main>
+  <footer><a class="brand footer-brand" href="/"><span class="brand-mark">P</span><span>PHISH<span class="brand-accent">GUARD</span></span></a><span>Built for cybersecurity awareness · Educational project</span></footer>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
